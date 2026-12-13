@@ -50,4 +50,16 @@ public:
     explicit InvalidInputException(const std::string& details);
 };
 
+// Ошибка работы с файлом (не удалось открыть, прочитать или записать)
+class FileException : public NoteException {
+public:
+    explicit FileException(const std::string& details);
+};
+
+// Пустой текст (пустой файл, пустая строка или текст из одних пробелов)
+class EmptyTextException : public NoteException {
+public:
+    explicit EmptyTextException(const std::string& details);
+};
+
 #endif

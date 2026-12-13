@@ -3,11 +3,14 @@
 
 #include <string>
 #include "NoteList.h"
+#include "TextProcessor.h"
 
 // Пользовательское меню для работы со списком записей NOTE
+// и для обработки текста из файла (файловые и строковые потоки)
 class Menu {
 private:
-    NoteList list_;   // композиция: меню содержит список записей
+    NoteList list_;                 // композиция: меню содержит список записей
+    TextProcessor textProcessor_;   // композиция: меню содержит обработчик текста
 
     // Пункты меню
     void showAll() const;
@@ -17,6 +20,8 @@ private:
     void removeNote();
     void sortNotes();
     void findBySurname() const;
+    void processTextFile();
+    void copyDemo() const;
 
     // Вспомогательные методы ввода
     static void printMainMenu();

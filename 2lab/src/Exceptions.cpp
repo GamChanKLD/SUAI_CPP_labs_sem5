@@ -29,3 +29,9 @@ EmptyListException::EmptyListException()
 
 InvalidInputException::InvalidInputException(const std::string& details)
     : NoteException("Ошибка ввода: " + details) {}
+
+FileException::FileException(const std::string& details)
+    : NoteException("Ошибка файла: " + details) {}
+
+EmptyTextException::EmptyTextException(const std::string& details)
+    : NoteException("Ошибка обработки текста: " + details) {}

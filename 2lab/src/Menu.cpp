@@ -9,15 +9,15 @@ using namespace std;
 
 // ---------- Конструкторы и деструктор ----------
 
-Menu::Menu() : list_() {
+Menu::Menu() : list_(), textProcessor_() {
     cout << "[MENU] Вызван конструктор без параметров" << endl;
 }
 
-Menu::Menu(int capacity) : list_(capacity) {
+Menu::Menu(int capacity) : list_(capacity), textProcessor_() {
     cout << "[MENU] Вызван конструктор с параметрами (вместимость списка: " << capacity << ")" << endl;
 }
 
-Menu::Menu(const Menu& other) : list_(other.list_) {
+Menu::Menu(const Menu& other) : list_(other.list_), textProcessor_(other.textProcessor_) {
     cout << "[MENU] Вызван конструктор копирования" << endl;
 }
 
@@ -41,6 +41,8 @@ void Menu::run() {
                 case 5: removeNote(); break;
                 case 6: sortNotes(); break;
                 case 7: findBySurname(); break;
+                case 8: processTextFile(); break;
+                case 9: copyDemo(); break;
                 case 0: cout << "Завершение работы" << endl; break;
                 default: cout << "Нет такого пункта меню" << endl;
             }
@@ -60,6 +62,8 @@ void Menu::printMainMenu() {
          << "5. Удалить запись\n"
          << "6. Упорядочить по первым трём цифрам телефона\n"
          << "7. Найти человека по фамилии\n"
+         << "8. Обработать текстовый файл (цифры словами, предложения с новой строки)\n"
+         << "9. Показать работу конструктора копирования списка\n"
          << "0. Выход\n";
 }
 
@@ -148,6 +152,39 @@ void Menu::findBySurname() const {
         cout << list_[index] << endl;
         index = list_.findBySurname(surname, index + 1);
     }
+}
+
+// ---------- Обработка текста (файловые и строковые потоки) ----------
+
+void Menu::processTextFile() {
+    string fileName = readLine("Имя файла с текстом: ");
+    if (fileName.empty()) throw EmptyFieldException("Имя файла");
+
+    textProcessor_.loadFromFile(fileName);
+    cout << "\nИсходный текст прочитан (символов: " << textProcessor_.getSource().size() << ")" << endl;
+
+    textProcessor_.process();
+    cout << "\nТекст после обработки (предложений: " << textProcessor_.getSentenceCount() << "):\n"
+         << "--------------------------------------------------------------" << endl;
+    cout << textProcessor_;
+    cout << "--------------------------------------------------------------" << endl;
+
+    if (readInt("Сохранить результат в файл? (1 - да, 0 - нет): ") == 1) {
+        string outName = readLine("Имя файла для результата: ");
+        if (outName.empty()) throw EmptyFieldException("Имя файла");
+        textProcessor_.saveToFile(outName);
+        cout << "Результат сохранён в файл \"" << outName << "\"" << endl;
+    }
+}
+
+// ---------- Демонстрация конструктора копирования ----------
+
+void Menu::copyDemo() const {
+    if (list_.isEmpty()) throw EmptyListException();
+    cout << "\n--- Создание копии списка (конструктор копирования) ---" << endl;
+    NoteList copy(list_);   // глубокая копия: для каждой записи вызывается конструктор копирования Note
+    cout << "\nКопия содержит записей: " << copy.getSize() << "\n" << copy;
+    cout << "--- Конец демонстрации: сейчас будет вызван деструктор копии ---" << endl;
 }
 
 // ---------- Ввод ----------
